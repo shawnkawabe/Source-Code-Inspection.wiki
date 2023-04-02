@@ -14,6 +14,7 @@ Cliente | Usuário da máquina de vender   bilhetes.
 
 # 1.3 - Especificação dos Casos de Uso  
 
+# 1.3.1 CSU01 – Inserir dinheiro
 Identificador | CSU01
 -- | --
 Nome | Inserir dinheiro
@@ -49,12 +50,35 @@ Ações do   Ator | Ações do Sistema
   | 4. Volta ao passo 6 do Fluxo   Principal.
 
 
+# 1.3.2 CSU02 – Solicitar bilhete
 
+Identificador | CSU02
+-- | --
+Nome | Solicitar bilhete
+Atores | Cliente
+Sumário | Um único bilhete de transporte é   impresso.
+Complexidade | Fácil
+Regras de   Negócio | N/D
+Pré-condições | N/D
+Pós-condição | Um bilhete é impresso e seu valor   é debitado do saldo
+  | disponível.
+Pontos de   Inclusão | N/D
+Pontos de   Extensão | N/D
 
+# Fluxo Principal
 
+Ações do   Ator | Ações do Sistema
+-- | --
+1 O   Cliente solicita impressão do bilhete de transporte. |  
+  | 2. O Sistema verifica o saldo e   emite o bilhete.
+  | 3. O sistema informa o saldo   atual. Caso de Uso é encerrado.
 
+# Fluxo de Exceção 1: 2a. O saldo é insuficiente para emissão do bilhete
 
-
+Ações do   Ator | Ações do Sistema
+-- | --
+  | 1 O Sistema informa que o saldo é   insuficiente.
+  | 2. Volta ao passo 3 do Fluxo   Principal.
 
 # 1.3.2 CSU03 – Solicitar troco
 
@@ -64,21 +88,25 @@ Nome | Solicitar troco
 Atores | Cliente
 Sumário | O troco é devolvido. Vale   ressaltar que o troco também é em nota de papel-moeda.
 Complexidade | Fácil
-Regras   de Negócio | N/D
-Pré-condições | Preciso ter dinheiro inserido e   estar em condições de troco (com valor disponível)
+Regras de   Negócio | N/D
+Pré-condições | N/D
 Pós-condição | O valor em nota de papel-moeda é   devolvido e o saldo disponível é zerado.
-Pontos   de Inclusão | N/D
-Pontos   de Extensão | N/D
+Pontos de   Inclusão | N/D
+Pontos de   Extensão | N/D
+
 
 # Fluxo Principal
---
+
 Ações do   Ator | Ações do Sistema
-1. O   Cliente solicita devolução do saldo restante como troco. |  
+-- | --
+1 O   Cliente solicita devolução do saldo restante como troco. |  
   | 2. O Sistema verifica o saldo e   devolve a quantidade do saldo em notas de papelmoeda.
   | 3. O Sistema zera o valor do   saldo.
   | 3. O sistema informa o saldo   atual. Caso de Uso é encerrado.
 
-
+# 1.4 Protótipos
+# 1.4.1 Tela principal
+![image](https://user-images.githubusercontent.com/79292459/229370542-450c6da6-a2e8-4b19-9100-a0daeb11786a.png)
 
 
 
